@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dope Wars (web version)</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Dope Wars (Web)</h1>
+    <div id="status">
+      <div><strong>Day:</strong> <span id="day">1</span>/<span id="maxDays">30</span></div>
+      <div><strong>Location:</strong> <span id="location">Downtown</span></div>
+      <div><strong>Cash:</strong> $<span id="cash">2000</span></div>
+      <div><strong>Debt:</strong> $<span id="debt">1500</span></div>
+      <div><strong>Health:</strong> <span id="health">100</span></div>
+      <div><strong>Capacity:</strong> <span id="capacityUsed">0</span>/<span id="capacityMax">100</span></div>
+    </div>
+  </header>
+
+  <main>
+    <section id="market">
+      <h2>Market</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Drug</th>
+            <th>Price</th>
+            <th>Owned</th>
+            <th>Buy</th>
+            <th>Sell</th>
+          </tr>
+        </thead>
+        <tbody id="marketBody"></tbody>
+      </table>
+    </section>
+
+    <section id="actions">
+      <h2>Actions</h2>
+      <div class="action-row">
+        <label for="destination"><strong>Travel:</strong></label>
+        <select id="destination"></select>
+        <button id="travelBtn">Travel</button>
+      </div>
+
+      <div class="action-row">
+        <label for="stashDrug"><strong>Stash:</strong></label>
+        <select id="stashDrug"></select>
+        <input id="stashUnits" type="number" min="0" placeholder="Units" />
+        <button id="stashDepositBtn">Deposit</button>
+        <button id="stashWithdrawBtn">Withdraw</button>
+      </div>
+
+      <div class="action-row">
+        <label for="bankAmount"><strong>Bank:</strong></label>
+        <input id="bankAmount" type="number" min="0" placeholder="Amount" />
+        <button id="bankDepositBtn">Deposit</button>
+        <button id="bankWithdrawBtn">Withdraw</button>
+      </div>
+
+      <div class="action-row">
+        <button id="endDayBtn">End Day</button>
+      </div>
+    </section>
+
+    <section id="inventory">
+      <h2>Stash & Bank</h2>
+      <div><strong>Stash capacity:</strong> <span id="stashUsed">0</span>/<span id="stashMax">200</span></div>
+      <div><strong>Bank balance:</strong> $<span id="bankBalance">0</span></div>
+    </section>
+
+    <section id="log">
+      <h2>Event log</h2>
+      <ul id="logList"></ul>
+    </section>
+  </main>
+
+  <footer>
+    <button id="newGameBtn">New Game</button>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

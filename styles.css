@@ -1,0 +1,114 @@
+:root {
+  --bg: #0f1217;
+  --panel: #171b22;
+  --text: #e8eef5;
+  --muted: #9aa7b4;
+  --accent: #49b6ff;
+  --danger: #ff5c7a;
+  --success: #4bd176;
+  --border: #2a313a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+header, footer {
+  padding: 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel);
+}
+
+h1, h2 { margin: 8px 0 12px; }
+
+#status {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 8px;
+  color: var(--muted);
+}
+
+main {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 16px;
+  padding: 16px;
+}
+
+section {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  text-align: left;
+  padding: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+thead th { color: var(--muted); }
+
+.action-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+input, select, button {
+  background: #10141a;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+button {
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.05s ease;
+}
+
+button:hover { background: #0c1117; }
+button:active { transform: translateY(1px); }
+
+#logList {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+#logList li {
+  padding: 6px 8px;
+  border-bottom: 1px dashed var(--border);
+  color: var(--muted);
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 12px;
+  margin-left: 6px;
+}
+
+.badge-success { background: #143d28; color: var(--success); }
+.badge-danger { background: #3a1a22; color: var(--danger); }
+.badge-info { background: #142c3d; color: var(--accent); }
+
+@media (max-width: 900px) {
+  main { grid-template-columns: 1fr; }
+}
